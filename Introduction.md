@@ -1,9 +1,6 @@
-SIGMUI is a web/mobile platform developed as the final project of the ADSO – SENA (2026) program. The system aims to optimize regulated parking management in urban areas through digital reservations, quota control, payment simulation, and centralized administration.
+The project has been designed using a monolithic architecture model based on the Model-View-Controller (MVC) pattern with server-side rendering (SSR), applying principles of separation of concerns, container-based portability, and software engineering best practices.  
 
-The project is designed under a three-layer client-server architecture model, applying principles of separation of responsibilities, scalability, and good software engineering practices.
-
-SIGMUI integrates modern frontend and backend development technologies, as well as external services such as maps and payment gateway simulators, allowing for an intuitive experience for both end users and system administrators.
-
+SIGMUI integrates a robust backend built with Node.js and Express, featuring dynamic templates in Pug and a relational MySQL database, all within a single unified executable. It also connects to external services such as map APIs and payment gateway integrations, ensuring a streamlined and intuitive user experience for both end users and system administrators.
 ***
 
 🎯 Project Objective
