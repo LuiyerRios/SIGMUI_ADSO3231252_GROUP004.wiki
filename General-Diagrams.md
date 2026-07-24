@@ -1,6 +1,6 @@
 The following diagrams represent the structural and behavioral blueprints of the SIGMUI system.
 
-**Deployment Diagram**
+###**Deployment Diagram**
 
 * Description: Shows the system’s physical infrastructure and monolithic architecture. It details the integration of the templating framework (Pug), the runtime environment (Node.js with Express) for backend logic, and relational data persistence (MySQL), all encapsulated using Docker.
 
