@@ -41,11 +41,23 @@ The following diagrams represent the structural and behavioral blueprints of the
 <img width="1371" height="901" alt="MER" src="https://github.com/user-attachments/assets/46cc3a37-bd1f-408d-a377-fbbdcd603a76" />
 ***
 
+### **Architecture Diagram**
+
+* This diagram illustrates the Monolithic Layered Architecture (MVC) of the system, structuring application concerns into a Presentation Layer (Server-Side Rendering with Pug), Business Logic Layer (Node.js/Express Controllers), and Data Layer (MySQL Persistence) within a single execution unit.  
+
+* Purpose: It ensures a modular software structure that promotes high maintainability, code readability, direct component communication, and simplified containerized deployment using Docker.
 
 
+<img width="1181" height="671" alt="Copia de Diagram General System Architecture drawio" src="https://github.com/user-attachments/assets/1361a823-0fa4-4af9-9dc0-1c2d7befc0c1" />
 
 
+***
 
+### **Class Diagram**
+
+* This diagram defines the internal domain structure of the system by detailing the attributes, methods, and relationships of key entities such as User, Reservation, Zone, and Vehicle, along with their object-oriented associations and data modeling structures. 
+
+* Purpose: It serves as the core blueprint for the system implementation, guiding the construction of backend models, controllers, and database interactions in Node.js/Express using Object-Oriented Principles (OOP) and ORM mappings for MySQL.
 
 
 
