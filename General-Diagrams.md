@@ -39,6 +39,7 @@ The following diagrams represent the structural and behavioral blueprints of the
 
 ***
 <img width="1371" height="901" alt="MER" src="https://github.com/user-attachments/assets/46cc3a37-bd1f-408d-a377-fbbdcd603a76" />
+
 ***
 
 ### **Architecture Diagram**
@@ -58,6 +59,8 @@ The following diagrams represent the structural and behavioral blueprints of the
 * This diagram defines the internal domain structure of the system by detailing the attributes, methods, and relationships of key entities such as User, Reservation, Zone, and Vehicle, along with their object-oriented associations and data modeling structures. 
 
 * Purpose: It serves as the core blueprint for the system implementation, guiding the construction of backend models, controllers, and database interactions in Node.js/Express using Object-Oriented Principles (OOP) and ORM mappings for MySQL.
+
+<img width="1238" height="670" alt="class_diagram 1" src="https://github.com/user-attachments/assets/814385dc-cfd4-4970-8650-1bbf51f5541d" />
 
 
 
