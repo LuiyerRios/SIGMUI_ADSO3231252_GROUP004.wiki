@@ -129,8 +129,8 @@ Description | As a driver, I want to extend the parking time before it expires i
 Acceptance Criteria – Success Stories |-The system must display the “Extend Time” button if the parking session is active <br> -Allow users to add additional time <br> -Recalculate the additional value automatically <br> - Confirm payment before applying the extension <br> -Update the new expiration time correctly
 Acceptance
  Criteria – Error Cases |-The extension button will not be available if the parking has already expired <br> -Zone configuration does not allow extensions <br> -Error calculating the additional value <br> -Failure in rate rules <br> - Error connecting to the rate service.
-|Mockups | <img width="544" height="459" alt="Captura de pantalla 2026-04-28 054741" src="https://github.com/user-attachments/assets/632b7a4d-0b5e-4eca-ad57-bbed269144c4" /> |
-|Mockup mobile | <img width="223" height="497" alt="Captura de pantalla 2026-04-28 054813" src="https://github.com/user-attachments/assets/039b98c0-6e81-405e-8a57-497ba3cec36a" />|
+|Mockups |<img width="1919" height="952" alt="HU-005" src="https://github.com/user-attachments/assets/86a761f3-073e-4156-921e-140929cc9873" /> |
+|Mockup mobile |<img width="396" height="873" alt="2 HU-005" src="https://github.com/user-attachments/assets/cf66e031-c62d-4b12-ae82-bdc71cf04e3c" /> |
 |Autor |@Jhoansebastiantapasco-9-blip| 
 
 ### Review
