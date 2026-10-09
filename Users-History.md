@@ -2,8 +2,8 @@
 
 | HISTORY | DESCRIPTION | RESPONSIBLE |
 |--------|------------|-------------|
-| [HU-001](#hu-001---user-sign-up) | User sign up | @Sebas923 |
-| [HU-002](#hu-002---user-sign-in) | User sign in | @LuiyerRiosB_30 |
+| [HU-001](#hu-002---user-sign-in) | User sign in | @LuiyerRiosB_30 |
+| [HU-002](#hu-001---user-sign-up) | User sign up | @Sebas923 |
 | [HU-003](#hu-003---display-of-available-areas) | Display of available areas | @LuiyerRiosB_30 |
 | [HU-004](#hu-004---start-parking-time) | Start parking time | @jhoansebastiantapasco9-blip |
 | [HU-005](#hu-005---parking-time-extension) | Parking time extension | @jhoansebastiantapasco9-blip |
@@ -16,14 +16,38 @@
 | [HU-012](#hu-011---Verify-Email) | Verify Email |@LuiyerRiosB_30|
 ---
 
+***
+
+## HU-001 - User sign in
+|Name|User sign in|
+--|--
+|Users History| HU-001|
+|Description|As a driver, I want to log in with my email and password to access my active parking spots.|
+|Acceptance criteria|The system must validate credentials,If they are incorrect, display an error message,Allow password recovery,Keep sessions active during continuous use.
+|Error Cases|- User: If the user enters an incorrect password 5 times in a row, the system must lock the account for 15 minutes for security reasons.<br>- User: If the email address entered does not exist in the system when attempting to recover a password, display: “There is no account associated with this email address.”<br>- System: If the authentication service does not respond, display: “Error connecting to the security server. Please try again later.”<br>-System: If the session expires due to inactivity but the user attempts to perform an action, the system should redirect them to the login page with the message: “Your sess
+|Mockups| <img width="611" height="484" alt="Captura de pantalla 2026-04-28 051826" src="https://github.com/user-attachments/assets/d47b4d56-b529-4534-99e0-d5955440bfd9" /> | 
+|Mockups mobile| <img width="276" height="603" alt="imagen" src="https://github.com/user-attachments/assets/612c4b64-e8d0-4f8d-9d8e-a49d9955330b" /> |
+|Autor | @LuiyerRiosB_30|
+
+### Review
+
+|Criterio|Comentario|
+|----|------------|
+|Complete||
+|Consistent||
+|Negotiable||
+|Valuable||
+|Esteemed||
+|Small||
+|Testable||
 
 
 ***
 
-## HU-001 - User sign up
+## HU-002 - User sign up
 |Name|User sign up|
 --|--
-|Users History| HU-001
+|Users History| HU-002|
 |Description|As a driver, I want to register in the system with my basic information and license plate number so that I can use the blue zone service.
 |Acceptance criteria|-The user must enter their name, email address, and password<br> -The email address cannot be empty.<br>-The password must be at least 8 characters long.<br>-The user must register at least one valid license plate.<br>-The system must validate the license plate format.<br>-Duplicate email addresses are not allowed.<br>-The system must send a registration confirmation.|
 |Error cases|- User: If the email already exists, the system should prevent registration and display: “Thisemail is already linked to an account.”<br> -User: If the license plate does not comply with the regional format (e.g.,AAA123), display: “License plate format not recognized.”<br>- System: If the email delivery service fails, the system should automatically retry or display a message: “Registration successful, but there was a problem sending the confirmation email. Please try again later.”<br>-System: If the database crashes during the process, display: “We were unable to process your registration at this time. Please try again in a few minutes.”|
@@ -45,29 +69,6 @@
 
 
 ***
-
-## HU-002 - User sign in
-|Name|User sign in|
---|--
-|Users History| HU-002
-|Description|As a driver, I want to log in with my email and password to access my active parking spots.|
-|Acceptance criteria|The system must validate credentials,If they are incorrect, display an error message,Allow password recovery,Keep sessions active during continuous use.
-|Error Cases|- User: If the user enters an incorrect password 5 times in a row, the system must lock the account for 15 minutes for security reasons.<br>- User: If the email address entered does not exist in the system when attempting to recover a password, display: “There is no account associated with this email address.”<br>- System: If the authentication service does not respond, display: “Error connecting to the security server. Please try again later.”<br>-System: If the session expires due to inactivity but the user attempts to perform an action, the system should redirect them to the login page with the message: “Your sess
-|Mockups| <img width="611" height="484" alt="Captura de pantalla 2026-04-28 051826" src="https://github.com/user-attachments/assets/d47b4d56-b529-4534-99e0-d5955440bfd9" /> | 
-|Mockups mobile| <img width="276" height="603" alt="imagen" src="https://github.com/user-attachments/assets/612c4b64-e8d0-4f8d-9d8e-a49d9955330b" /> |
-|Autor | @LuiyerRiosB_30|
-
-### Review
-
-|Criterio|Comentario|
-|----|------------|
-|Complete||
-|Consistent||
-|Negotiable||
-|Valuable||
-|Esteemed||
-|Small||
-|Testable||
 
 
 ***
