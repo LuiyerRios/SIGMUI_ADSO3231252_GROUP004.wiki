@@ -13,7 +13,7 @@
 | [HU-009](#hu-009---Forgot-your-password) | Forgot your password |@JuanVillota03|
 | [HU-010](#hu-010---Administrative-Parking-Menu) | Administrative Parking Menu |@JuanVillota03|
 | [HU-011](#hu-011---Help-option-menu) | Help Option Menu |@LuiyerRiosB_30|
-| [HU-012](#hu-011---Verify-Email) | Verify Email |@LuiyerRiosB_30|
+| [HU-012](#hu-012---Verify-Email) | Verify Email |@LuiyerRiosB_30|
 ---
 
 ***
@@ -293,6 +293,32 @@ Testable ||
 | Complete |
 | Consistent | 
 | Negotiable | 
+| Valuable |
+| Estimated |
+| Small |
+| Testable |
+
+***
+
+## HU-012 - Verify Email
+
+| Name | Verify Email |
+|------|-----------------------------|
+| Users History | HU-012 |
+| Description | As a newly registered driver, I want to confirm my email address through a link sent to my inbox, so that the system knows the account belongs to me and I can use the blue zone service. |
+| Acceptance criteria | - After a successful sign up (HU-002), the system must send an email with a unique verification link to the registered address.<br>- The verification link must expire 24 hours after it is sent.<br>- When the user opens a valid link, the system must mark the email as verified and display: “Your email has been verified. You can now sign in.”<br>- Each link can be used only once.<br>- A user whose email is not verified cannot sign in (HU-001); the login page must display: “Please verify your email before signing in.” together with a “Resend verification email” option.<br>- The user must be able to request a new verification email; requesting a new one invalidates the previous link.<br>- The system must allow at most 3 resend requests per hour for the same account. |
+| Error Cases | - User: If the link has expired, display: “This verification link has expired.” and offer to send a new one.<br>- User: If the link was already used, display: “This email has already been verified. You can sign in.”<br>- User: If the link is invalid or has been altered, display: “Invalid verification link.”<br>- User: If the user exceeds the resend limit, display: “Too many requests. Please try again in one hour.”<br>- System: If the email delivery service fails, display: “We could not send the verification email. Please try again later.”<br>- System: If the database is not available while verifying, display: “We were unable to verify your email at this time. Please try again in a few minutes.” |
+| Mockups | Pending |
+| Mockups mobile | Pending |
+| Author | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+|----------|---------|
+| Complete |
+| Consistent |
+| Negotiable |
 | Valuable |
 | Estimated |
 | Small |
