@@ -312,6 +312,31 @@ Testable ||
 | Mockups mobile | Pending |
 | Author | @LuiyerRiosB_30 |
 
+## HU-013 - Admin Panel User and Vehicle Management
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Admin Panel User and Vehicle Management |
+| **Users History** | HU-013 |
+| **Description** | As an Administrator, I want to create, view, edit, and delete user accounts across all roles (Admin, Client, Traffic Agent) as well as manage their associated vehicle details (license plate, vehicle type, description), so that I can effectively maintain system security, manage user access levels, and correct user or vehicle information within the smart parking system. |
+| **Acceptance criteria** | - **User Creation & Role Assignment:** The system must allow creating new user accounts (Full Name, Email, Phone Number, Initial Password) and assigning roles: Admin, Client, or Traffic Agent (*Agente de Tránsito*).<br>- **User Directory & Filtering:** Display a paginated list of all users showing Name, Email, Role, Status, and Linked Vehicles, with search/filter options by Name, Email, Role, or License Plate.<br>- **User Editing & Deletion:** The system must allow editing profile information, changing roles, updating account status (Active/Suspended), and deleting any user account across all roles.<br>- **Vehicle Management (Admin Overrides):** Allow viewing, adding, editing, or deleting vehicles linked to any user (License Plate, Vehicle Type, Make/Model/Color, Description), as well as reassigning vehicles to another user. |
+| **Error Cases** | - **User:** If an Admin attempts to delete their own account or the sole active super-admin, the system displays: “Cannot delete the active logged-in administrator account or the last remaining Admin.”<br>- **User:** If an Admin enters an email or license plate that already exists, display: “A user with this email or a vehicle with this license plate already exists.”<br>- **System:** If an Admin attempts to delete a Client with an active session or pending balance, prompt a modal: “This user currently has an active parking session or unpaid balance. Deleting this account will terminate the session. Do you wish to proceed?”<br>- **System:** If no role is selected during user creation/edit, display: “Please select a valid user role (Admin, Client, Traffic Agent).”<br>- **System:** If a network failure occurs during bulk/critical action, display: “Action failed due to a network error. No changes were applied. Please try again.” |
+| **Mockups** | *[Insert Desktop Mockup Image]* |
+| **Mockups mobile** | *[Insert Mobile Mockup Image]* |
+| **Autor** | @JuanVillota03|
+
+## HU-014 - User Profile Settings & Smart Parking Preferences
+
+| Name | User Profile Settings & Smart Parking Preferences |
+| :-- | :-- |
+| **Users History** | HU-014 |
+| **Description** | As a registered user of the smart parking system, I want to access a dedicated Settings section in my profile, so that I can manage my personal details, linked vehicles, notification triggers, payment methods, and automated parking preferences. |
+| **Acceptance criteria** | - **Profile & Account Management:** The user can view/edit basic account information (Full Name, Email Address, Phone Number, Primary Address) and update their account password by validating the current password.<br>- **Linked Vehicles Management:** The user can add, edit, or remove vehicles (License Plate, Make, Model, Color, Vehicle Type: Sedan, SUV, Motorcycle, EV, etc.) and set a "Default/Primary Vehicle" for automated parking sessions and quick bookings.<br>- **Notification Preferences:** Toggle Push, SMS, or Email notifications for parking time expiration alerts (e.g., 10–15 min before session ends), check-in/check-out confirmations, digital receipts/invoices, and real-time availability alerts for favorite zones.<br>- **Payment Methods & Auto-Renewal:** Add, edit, or delete payment methods (Credit/Debit Cards, Digital Wallets), enable/disable Auto-Extension/Auto-Pay for ongoing sessions, and opt-in for automated e-invoices.<br>- **Smart Parking Preferences:** Set a Favorite Parking Zone or preferred spot type (Covered, Accessible, EV Charging Station) and toggle Automatic Gate Access / License Plate Recognition (LPR) integration. |
+| **Error Cases** | - **User:** If invalid email syntax or phone number format is entered, display inline validation errors highlighting affected fields and keep "Save Changes" disabled.<br>- **User:** If adding an invalid or already registered license plate, display: “The license plate format is invalid or is already registered in the system.”<br>- **User:** If current password is incorrect or new password fails security rules during update, reject change and notify user of the specific rule failed.<br>- **System:** If attempting to delete the only registered payment method during an active parking session, display warning modal: “Cannot remove your active payment method while a parking session is currently in progress.”<br>- **System:** If network drops during submission, display toast: “Network Error: Unable to save changes. Please check your connection and try again.” preserving form field inputs. |
+| **Mockups** | *[Insert Desktop Mockup Image]* |
+| **Mockups mobile** | *[Insert Mobile Mockup Image]* |
+| **Autor** | @MichaelOcampo |
+
 ### Review
 
 | Criterion | Comment |
