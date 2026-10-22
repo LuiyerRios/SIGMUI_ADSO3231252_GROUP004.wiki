@@ -325,9 +325,9 @@ Testable ||
 | **Mockups mobile** | *[Insert Mobile Mockup Image]* |
 | **Autor** | @JuanVillota03|
 
-## HU-014 - User Profile Settings & Smart Parking Preferences
+## HU-014 - User Profile Settings
 
-| Name | User Profile Settings & Smart Parking Preferences |
+| Name | User Profile Settings |
 | :-- | :-- |
 | **Name** | Administrator Account Settings & System Preferences |
 | **Users History** | HU-014 |
