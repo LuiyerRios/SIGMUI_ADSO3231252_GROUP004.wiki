@@ -9,4 +9,5 @@ Here we are, the members of Group 004, from the ADSO3231252 technology program. 
 |3|Juan Esteban Villota|Juanvillota98z@gmail.com|+57 314 5617131|Backend-Analyst|JuanVillota03|
 |4|Jhoan Sebastian Montoya|jhoansebastiantapasco9@gmail.com|+57 312 7955997|Frontend-Designer|jhoansebastiantapasco9-blip|
 |5|Juan Sebastian Sanchez|sebastian230j@gmail.com|+57 310 7240216|Backend-Analyst|Juan Sebastián Sanchez Jiménez|
+|6|Samuel Correa Torres|samuelsct0108@gmail.com|+57 3143698506|fronted-designer|samuelsct0108-max|
 
