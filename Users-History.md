@@ -20,19 +20,16 @@
 ***
 
 
-HU-000 - Public Landing Page
-Name	Public Landing Page
-Users History	HU-000
-Description	As an unauthenticated visitor or driver, I want to view a public landing page with service details, parking zone availability, and an interactive rate simulator, so that I can understand how Tech Parking works and easily navigate to registration or login.
-Acceptance criteria	The system must display the public landing page without requiring prior authentication, The page must provide clear call-to-actions (CTAs) to Sign in (/login) and Sign up (/signup), The system must include an interactive parking simulator calculating estimated cost, session end time, and reminder notification alerts based on selected duration, The page must display simulated real-time blue zone occupancy and availability, The layout must be fully responsive across mobile, tablet, and desktop devices, The page must outline key benefits comparing traditional physical parking meters with Tech Parking digital management.
-Error Cases	- System: If client-side JavaScript fails to load or is disabled in the browser, the page must still display all core information and functional links semantic and accessible.
-- User: If a user inputs a duration in the simulator exceeding the maximum allowed stay, the system must constrain the value to the maximum limit (24 h).
-- System: If an authenticated user accesses the public landing page (/ or /home), the system should redirect them to their designated dashboard according to their role.
-- Network: If external icons or map graphical assets fail to load, the system must display fallback semantic text without breaking the visual grid layout.
-Mockups	HU-000-comparacion-escritorio.png
-Mockups mobile	HU-000-comparacion-movil.png
-Autor	@samuelsct0108-max
-
+| Field | Specification |
+| :--- | :--- |
+| **Name** | Public Landing Page |
+| **Users History** | HU-000 |
+| **Description** | As an unauthenticated visitor or driver, I want to view a public landing page with service details, parking zone availability, and an interactive rate simulator, so that I can understand how Tech Parking works and easily navigate to registration or login. |
+| **Acceptance criteria** | • The system must display the public landing page without requiring prior authentication.<br>• The page must provide clear call-to-actions (CTAs) to Sign in (`/login`) and Sign up (`/signup`).<br>• The system must include an interactive parking simulator calculating estimated cost, session end time, and reminder notification alerts based on selected duration.<br>• The page must display simulated real-time blue zone occupancy and availability.<br>• The layout must be fully responsive across mobile, tablet, and desktop devices.<br>• The page must outline key benefits comparing traditional physical parking meters with Tech Parking digital management. |
+| **Error Cases** | • **System:** If client-side JavaScript fails to load or is disabled in the browser, the page must still display all core information and functional links semantic and accessible.<br>• **User:** If a user inputs a duration in the simulator exceeding the maximum allowed stay, the system must constrain the value to the maximum limit (24 h).<br>• **System:** If an authenticated user accesses the public landing page (`/` or `/home`), the system should redirect them to their designated dashboard according to their role.<br>• **Network:** If external icons or map graphical assets fail to load, the system must display fallback semantic text without breaking the visual grid layout. |
+| **Mockups** | `HU-000-comparacion-escritorio.png` |
+| **Mockups mobile** | `HU-000-comparacion-movil.png` |
+| **Autor** | @samuelsct0108-max |
 
 ## HU-001 - User sign in
 |Name|User sign in|
