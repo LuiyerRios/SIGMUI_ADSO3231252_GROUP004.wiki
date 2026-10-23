@@ -2,6 +2,7 @@
 
 | HISTORY | DESCRIPTION | RESPONSIBLE |
 |--------|------------|-------------|
+| [HU-000](#hu-002---Landing-page) | Landing-page | @samuelsct0108-max|
 | [HU-001](#hu-002---user-sign-in) | User sign in | @LuiyerRiosB_30 |
 | [HU-002](#hu-001---user-sign-up) | User sign up | @Sebas923 |
 | [HU-003](#hu-003---display-of-available-areas) | Display of available areas | @LuiyerRiosB_30 |
