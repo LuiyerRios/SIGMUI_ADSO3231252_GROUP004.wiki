@@ -401,7 +401,7 @@ Testable ||
 | **Error Cases** | - **User:** If an administrator enters an invalid email address, the system must highlight the affected field, display an inline validation message, and disable Save Changes until the error is corrected.<br>- **User:** If an invalid phone number is entered, the system must display an inline validation message and prevent the invalid information from being saved.<br>- **User:** If the current password is incorrect, the system must reject the password change and display an appropriate error message.<br>- **User:** If the new password does not comply with the established security rules, the system must reject the change and explain the applicable validation requirement.<br>- **User:** If the new password and its confirmation do not match, the system must highlight the corresponding fields and prevent submission.<br>- **System:** If a network failure occurs while saving changes, display: “Network Error: Unable to save changes. Please check your connection and try again.” The form must preserve the entered information so the administrator can retry.<br>- **System:** If a regular user attempts to access the administrator Settings section, the system must deny access and redirect the user to an authorized page or display an appropriate access-denied message.<br>- **System:** If the server cannot process a valid submission, the system must display an appropriate error message and preserve unsaved form information whenever possible. |
 | **Mockups** | *[Insert Desktop Mockup Image]* |
 | **Mockups mobile** | *[Insert Mobile Mockup Image]* |
-| **Autor** | @Michael717-dot|
+| **Autor** | @Sebas923|
 
 ### Review
 
