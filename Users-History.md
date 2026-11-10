@@ -2,23 +2,24 @@
 
 | HISTORY | DESCRIPTION | RESPONSIBLE |
 |--------|------------|-------------|
-| [HU-000](#hu-002---Landing-page) | Landing-page | @samuelsct0108-max|
-| [HU-001](#hu-002---user-sign-in) | User sign in | @LuiyerRiosB_30 |
-| [HU-002](#hu-001---user-sign-up) | User sign up | @Sebas923 |
+| [HU-000](#hu-000---landing-page) | Landing page | @samuelsct0108-max |
+| [HU-001](#hu-001---user-sign-in) | User sign in | @samuelsct0108-max |
+| [HU-002](#hu-002---user-sign-up) | User sign up | @samuelsct0108-max |
 | [HU-003](#hu-003---display-of-available-areas) | Display of available areas | @LuiyerRiosB_30 |
 | [HU-004](#hu-004---start-parking-time) | Start parking time | @jhoansebastiantapasco9-blip |
 | [HU-005](#hu-005---parking-time-extension) | Parking time extension | @jhoansebastiantapasco9-blip |
 | [HU-006](#hu-006---verification-by-transit-agent) | Verification by transit agent | @Sebas923  |
 | [HU-007](#hu-007---digital-fine-generation) | Digital fine generation | @Michael717-dot |
 | [HU-008](#hu-008---municipal-administrative-dashboard) | Municipal administrative dashboard | @Michael717-dot |
-| [HU-009](#hu-009---Forgot-your-password) | Forgot your password |@JuanVillota03|
-| [HU-010](#hu-010---Administrative-Parking-Menu) | Administrative Parking Menu |@JuanVillota03|
-| [HU-011](#hu-011---Help-option-menu) | Help Option Menu |@LuiyerRiosB_30|
-| [HU-012](#hu-012---Verify-Email) | Verify Email |@LuiyerRiosB_30|
+| [HU-009](#hu-009---forgot-your-password) | Forgot your password |@JuanVillota03|
+| [HU-010](#hu-010---administrative-parking-menu) | Administrative Parking Menu |@JuanVillota03|
+| [HU-011](#hu-011---help-option-menu) | Help Option Menu |@LuiyerRiosB_30|
+| [HU-012](#hu-012---verify-email) | Verify Email |@LuiyerRiosB_30|
 ---
 
 ***
 
+## HU-000 - Landing page
 
 | Field | Specification |
 | :--- | :--- |
@@ -38,9 +39,9 @@
 |Description|As a driver, I want to log in with my email and password to access my active parking spots.|
 |Acceptance criteria|The system must validate credentials,If they are incorrect, display an error message,Allow password recovery,Keep sessions active during continuous use.
 |Error Cases|- User: If the user enters an incorrect password 5 times in a row, the system must lock the account for 15 minutes for security reasons.<br>- User: If the email address entered does not exist in the system when attempting to recover a password, display: “There is no account associated with this email address.”<br>- System: If the authentication service does not respond, display: “Error connecting to the security server. Please try again later.”<br>-System: If the session expires due to inactivity but the user attempts to perform an action, the system should redirect them to the login page with the message: “Your sess
-|Mockups| <img width="611" height="484" alt="Captura de pantalla 2026-04-28 051826" src="https://github.com/user-attachments/assets/d47b4d56-b529-4534-99e0-d5955440bfd9" /> | 
-|Mockups mobile| <img width="276" height="603" alt="imagen" src="https://github.com/user-attachments/assets/612c4b64-e8d0-4f8d-9d8e-a49d9955330b" /> |
-|Autor | @LuiyerRiosB_30|
+|Mockups| <img width="720" alt="HU-001 sign in desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-001-sign-in-desktop.png" /> |
+|Mockups mobile| <img width="300" alt="HU-001 sign in mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-001-sign-in-mobile.png" /> |
+|Autor | @samuelsct0108-max|
 
 ### Review
 
@@ -61,12 +62,12 @@
 |Name|User sign up|
 --|--
 |Users History| HU-002|
-|Description|As a driver, I want to register in the system with my basic information and license plate number so that I can use the blue zone service.
-|Acceptance criteria|-The user must enter their name, email address, and password<br> -The email address cannot be empty.<br>-The password must be at least 8 characters long.<br>-The user must register at least one valid license plate.<br>-The system must validate the license plate format.<br>-Duplicate email addresses are not allowed.<br>-The system must send a registration confirmation.|
-|Error cases|- User: If the email already exists, the system should prevent registration and display: “Thisemail is already linked to an account.”<br> -User: If the license plate does not comply with the regional format (e.g.,AAA123), display: “License plate format not recognized.”<br>- System: If the email delivery service fails, the system should automatically retry or display a message: “Registration successful, but there was a problem sending the confirmation email. Please try again later.”<br>-System: If the database crashes during the process, display: “We were unable to process your registration at this time. Please try again in a few minutes.”|
-| Mockups | <img width="398" height="348" alt="Captura de pantalla 2026-04-28 051617" src="https://github.com/user-attachments/assets/1d5ac37b-eb90-43eb-bda2-b35ea7e260c5" /> |
-|Mockups mobile | <img width="279" height="612" alt="imagen" src="https://github.com/user-attachments/assets/b627440e-17cd-4c14-a482-fb82af23c10e" />|
-|Autor | @sebas923|
+|Description|As a driver, I want to register in the system with my basic information so that I can use the blue zone service.
+|Acceptance criteria|-The user must enter their full name, email address and password. The phone number is optional.<br>-The email address cannot be empty and must be valid.<br>-The password must be at least 8 characters long and include an uppercase letter and a number.<br>-The password confirmation must match the password.<br>-The user must accept the terms and the data policy.<br>-Duplicate email addresses are not allowed.<br>-The password must be stored encrypted and the user is created as a driver.<br>-The system must send an email verification link (HU-012); the user must verify the email before signing in.|
+|Error cases|- User: If the email already exists, the system should prevent registration and display: “An account with this email already exists.”<br>- User: If the password does not meet the requirements, display the missing requirement (for example: “Password must include a number.”).<br>- User: If the passwords do not match, display: “Passwords do not match.”<br>- System: If the email delivery service fails, the account is still created and the system displays: “Your account was created, but we could not send the verification email. Sign in to request a new one.”<br>- System: If the database fails during the process, display: “Error connecting to the server. Please try again later.”|
+| Mockups | <img width="720" alt="HU-002 sign up desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-002-sign-up-desktop.png" /> |
+|Mockups mobile | <img width="300" alt="HU-002 sign up mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-002-sign-up-mobile.png" />|
+|Autor | @samuelsct0108-max|
 
 ### Review
 
