@@ -15,6 +15,13 @@
 | [HU-010](#hu-010---administrative-parking-menu) | Administrative Parking Menu |@JuanVillota03|
 | [HU-011](#hu-011---help-option-menu) | Help Option Menu |@LuiyerRiosB_30|
 | [HU-012](#hu-012---verify-email) | Verify Email |@LuiyerRiosB_30|
+| [HU-013](#hu-013---payment-simulation-history-and-receipts) | Payment simulation, history and receipts | @Sebas923 |
+| [HU-014](#hu-014---profile-settings) | Driver profile settings and vehicles | @jhoansebastiantapasco9-blip |
+| [HU-015](#hu-015---notifications-inbox) | Notifications inbox | @LuiyerRiosB_30 |
+| [HU-016](#hu-016---admin-panel-user-and-vehicle-management) | Admin user and vehicle management | @JuanVillota03 |
+| [HU-017](#hu-017---admin-payment-history) | Admin payment history and export | @Sebas923 |
+| [HU-018](#hu-018---admin-profile-settings) | Admin profile settings | @Michael717-dot |
+| [HU-019](#hu-019---zone-rates-and-rules) | Zone rates and rules | @LuiyerRiosB_30 |
 ---
 
 ***
@@ -326,21 +333,32 @@ Testable ||
 | Mockups mobile | Pending |
 | Author | @LuiyerRiosB_30 |
 
-## HU-013 - Admin Panel User and Vehicle Management
+## HU-013 - Payment simulation, history and receipts
 
 | Field | Details |
 | :-- | :-- |
-| **Name** | Admin Panel User and Vehicle Management |
+| **Name** | Payment simulation, payment history and receipts |
 | **Users History** | HU-013 |
-| **Description** | As an Administrator, I want to view, edit, and delete user accounts across all roles (Admin, Client, Traffic Agent) as well as manage their associated vehicle details (license plate, vehicle type, description), so that I can effectively maintain system security, manage user access levels, and correct user or vehicle information within the smart parking system. |
-| **Acceptance criteria** | <br>- **User Directory & Filtering:** Display a paginated list of all users showing Name, Email, Role, Status, and Linked Vehicles, with search/filter options by Name, Email, Role, or License Plate.<br>- **User Editing & Deletion:** The system must allow editing profile information, changing roles, updating account status (Active/Suspended), and deleting any user account across all roles.<br>- **Vehicle Management (Admin Overrides):** Allow viewing, adding, editing, or deleting vehicles linked to any user (License Plate, Vehicle Type, Make/Model/Color, Description), as well as reassigning vehicles to another user. |
-| **Error Cases** | - **User:** If an Admin attempts to delete their own account or the sole active super-admin, the system displays: “Cannot delete the active logged-in administrator account or the last remaining Admin.”<br>- **User:** If an Admin enters an email or license plate that already exists, display: “A user with this email or a vehicle with this license plate already exists.”<br>- **System:** If an Admin attempts to delete a Client with an active session or pending balance, prompt a modal: “This user currently has an active parking session or unpaid balance. Deleting this account will terminate the session. Do you wish to proceed?”<br>- **System:** If no role is selected during user creation/edit, display: “Please select a valid user role (Admin, Client, Traffic Agent).”<br>- **System:** If a network failure occurs during bulk/critical action, display: “Action failed due to a network error. No changes were applied. Please try again.” |
-| **Mockups** | *[Insert Desktop Mockup Image]* |
-| **Mockups mobile** | *[Insert Mobile Mockup Image]* |
-| **Autor** | @JuanVillota03|
+| **Description** | As a driver, I want to see the list of my parking payments and download each receipt so that I can keep track of what I have paid. As a Driver, I want to simulate a parking payment and preview the corresponding practice receipt on a single screen, so that I can review the fee breakdown, understand how parking charges are calculated, and practice the payment process with peace of mind without using real money. |
+| **Acceptance criteria** | **Payment history and receipts**<br>- The "Payments" option of the driver menu opens the page `/payments`.<br>- The page lists the payments of the logged-in driver only, newest first: date, plate, zone, time purchased (hours/days), amount and receipt number.<br>- Extensions (HU-005) appear as separate rows linked to their parking session.<br>- The driver can filter the list by date range and by plate.<br>- Each row has a "Download receipt" button that downloads the PDF receipt (same format as HU-004).<br>- The page shows the total paid in the selected period.<br><br>**Payment simulation (before paying)**<br>- Simulation Mode Indicators:The view must display a "Simulated payment" badge in the header and a green informational banner stating: "Simulation · No real money — You are practicing; no charge will be made."   Vehicle, Zone, and Time Details:The Payment details card must display the vehicle license plate (e.g., KJT-482), vehicle model and color (e.g., Mazda 3 · White), and the assigned parking zone/space badge (e.g., Zone B · B14).   The Your time card must highlight the total parked duration (e.g., 2 h) and the base hourly rate in Colombian Pesos (COP/h).   The timeframe card must display both the Start and End dates and times (e.g., 20 oct · 09:12 to 20 oct · 11:12).   Simulation Summary Calculation:The Simulation summary card must show the calculation formula (duration × hourly rate), the Subtotal ($5,000 COP), the Simulated load ($1,000 COP), and the Simulated total ($6,000 COP) alongside a reminder that no real money will be moved.   Simulated Receipt Generation:The right panel must render a Simulated receipt card with a SIMULATED header tag, a unique receipt reference code (e.g., TP-0318), a summary list (Vehicle, Zone · space, Duration, Fee, Total, and Date), and a DETAIL box explaining that the charge does not result in actual account activity.   Banking Validity Disclaimer:Below the receipt card, the system must display the legal disclaimer titled "No valid for banking purposes", clarifying that the receipt is strictly for practice and cannot be used as valid proof of payment.   Simulation Confirmation Action:Clicking the "Confirm simulation" button completes the practice flow without executing any real financial charge or bank transaction. |
+| **Error Cases** | - **User:** If the driver has no payments, display: "You have no payments yet."<br>- **User:** If the date range is invalid (start after end), display: "The start date must be before the end date."<br>- **System:** If the payments cannot be loaded, display: "Payment history is temporarily unavailable. Please try again later."<br>- **System:** A driver must not be able to see or download another driver's receipt (403).<br><br>**Payment simulation**<br>- Case 1: No Active Parking Session or Missing Simulation DataScenario: The driver navigates to the payment simulation screen without an active parking session or selected vehicle/zone parameters.Expected Behavior: The system displays an empty-state alert prompting the driver to start or select a parking session first and disables the "Confirm simulation" button.Case 2: Invalid Time Range (End Time Earlier Than or Equal to Start Time)Scenario: The session timestamps contain corrupted or invalid values where duration is 0 h or negative.Expected Behavior: The system halts the fee calculation, shows an error message ("Unable to calculate simulated total: invalid parking duration"), and prevents receipt generation.Case 3: Rate or Zone Configuration MissingScenario: The selected parking zone (e.g., Zone B · B14) does not return a valid hourly rate from the database.   Expected Behavior: The system displays a fallback warning in the summary section ("Hourly rate unavailable for the selected zone") and disables the confirmation action until pricing data is reloaded.Case 4: Expired User SessionScenario: The driver's authentication token expires while reviewing the simulation screen before clicking "Confirm simulation".   Expected Behavior: The system intercepts the request and redirects the user to the login view with a session-expired notification.Case 5: Server or Network Failure Upon ConfirmationScenario: A network timeout or server error (HTTP 500) occurs when the user clicks "Confirm simulation".   Expected Behavior: The system keeps the current simulation data on screen and displays an error notification. |
+| **Mockups** | <img width="739" alt="HU-013 payment simulation" src="https://github.com/user-attachments/assets/1b9ff3b9-84b7-4c5a-8b62-15f3b5914b0a" /> |
+| **Mockups mobile** | Pending |
+| **Autor** | @Sebas923 |
 
-***
-# HU-014 - Profile Settings
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+## HU-014 - Profile Settings
 
 | Field | Description |
 | :--- | :--- |
@@ -353,8 +371,80 @@ Testable ||
 | **Mockups mobile** |  |
 | **Autor** | @jhoansebastiantapasco9-blip |
 
-| **Field** | **Details** |
-|---|---|
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+## HU-015 - Notifications inbox
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Notifications inbox (support replies and parking alerts) |
+| **Users History** | HU-015 |
+| **Description** | As a driver, I want to receive in-app messages with the replies to my help reports and alerts about my parking time, so that I don't miss important information. |
+| **Acceptance criteria** | - The envelope icon of the top bar opens the inbox at `/inbox` and shows a badge with the number of unread messages.<br>- The inbox lists the messages newest first, with title, date and read/unread state.<br>- The administrator can see the help reports at `/admin/help-reports` and reply to them; the reply is saved in `help_reports.response`.<br>- When an administrator replies to a help report (HU-011), the reply appears in the inbox of the user who sent it.<br>- The driver receives an alert 10 minutes before an active parking session expires.<br>- Opening a message marks it as read and updates the badge.<br>- Each alert about a parking session links to the extension page (HU-005). |
+| **Error Cases** | - **User:** If there are no messages, display: "Your inbox is empty."<br>- **System:** If the messages cannot be retrieved, display: "Messages are currently unavailable." (HU-011 error case)<br>- **System:** A user must not be able to open another user's message (403). |
+| **Mockups** | Pending |
+| **Mockups mobile** | Pending |
+| **Autor** | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+## HU-016 - Admin Panel User and Vehicle Management
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Admin Panel User and Vehicle Management |
+| **Users History** | HU-016 |
+| **Description** | As an Administrator, I want to view, edit, and delete user accounts across all roles (Admin, Client, Traffic Agent) as well as manage their associated vehicle details (license plate, vehicle type, description), so that I can effectively maintain system security, manage user access levels, and correct user or vehicle information within the smart parking system. |
+| **Acceptance criteria** | <br>- **User Directory & Filtering:** Display a paginated list of all users showing Name, Email, Role, Status, and Linked Vehicles, with search/filter options by Name, Email, Role, or License Plate.<br>- **User Editing & Deletion:** The system must allow editing profile information, changing roles, updating account status (Active/Suspended), and deleting any user account across all roles.<br>- **Vehicle Management (Admin Overrides):** Allow viewing, adding, editing, or deleting vehicles linked to any user (License Plate, Vehicle Type, Make/Model/Color, Description), as well as reassigning vehicles to another user. |
+| **Error Cases** | - **User:** If an Admin attempts to delete their own account or the sole active super-admin, the system displays: “Cannot delete the active logged-in administrator account or the last remaining Admin.”<br>- **User:** If an Admin enters an email or license plate that already exists, display: “A user with this email or a vehicle with this license plate already exists.”<br>- **System:** If an Admin attempts to delete a Client with an active session or pending balance, prompt a modal: “This user currently has an active parking session or unpaid balance. Deleting this account will terminate the session. Do you wish to proceed?”<br>- **System:** If no role is selected during user creation/edit, display: “Please select a valid user role (Admin, Client, Traffic Agent).”<br>- **System:** If a network failure occurs during bulk/critical action, display: “Action failed due to a network error. No changes were applied. Please try again.” |
+| **Mockups** | *[Insert Desktop Mockup Image]* |
+| **Mockups mobile** | *[Insert Mobile Mockup Image]* |
+| **Autor** | @JuanVillota03|
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+## HU-017 - Admin payment history
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Admin payment history and export |
+| **Users History** | HU-017 |
+| **Description** | As an administrator, I want to see all the payments filtered by date, zone and plate and export them, so that I can audit the revenue of the system. |
+| **Acceptance criteria** | - The "Payment history" option of the admin menu opens `/admin/payments` (role `admin` only).<br>- The table shows date, receipt number, plate, driver, zone, type (parking or extension) and amount.<br>- The administrator can filter by date range, zone and plate.<br>- The page shows the total revenue and the number of payments for the applied filters.<br>- The administrator can export the filtered result to Excel and PDF.<br>- Results are paginated (25 rows per page). |
+| **Error Cases** | - **User:** If no payments match the filters, display: "No payments found for the selected filters."<br>- **User:** If the date range is invalid, display: "The start date must be before the end date."<br>- **System:** A non-admin user receives the 403 page.<br>- **System:** If the query fails or takes too long, display: "The payment history is temporarily unavailable." |
+| **Mockups** | Pending |
+| **Mockups mobile** | Pending |
+| **Autor** | @Sebas923 |
 
 ### Review
 
@@ -383,35 +473,36 @@ Testable ||
 ### Review
 
 | Criterion | Comment |
-|----------|---------|
-| Complete |
-| Consistent |
-| Negotiable |
-| Valuable |
-| Estimated |
-| Small |
-| Testable |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
 
-## HU-017 - History-payment
+## HU-019 - Zone rates and rules
 
-| Name | Administrator Account Settings & System Preferences |
-| -- | ----------------------|
-| **Users History** | HU-017 |
-| **Description** | As a Driver, I want to simulate a parking payment and preview the corresponding practice receipt on a single screen, so that I can review the fee breakdown, understand how parking charges are calculated, and practice the payment process with peace of mind without using real money. |
-| **Acceptance criteria** | - Simulation Mode Indicators:The view must display a "Simulated payment" badge in the header and a green informational banner stating: "Simulation · No real money — You are practicing; no charge will be made."   Vehicle, Zone, and Time Details:The Payment details card must display the vehicle license plate (e.g., KJT-482), vehicle model and color (e.g., Mazda 3 · White), and the assigned parking zone/space badge (e.g., Zone B · B14).   The Your time card must highlight the total parked duration (e.g., 2 h) and the base hourly rate in Colombian Pesos (COP/h).   The timeframe card must display both the Start and End dates and times (e.g., 20 oct · 09:12 to 20 oct · 11:12).   Simulation Summary Calculation:The Simulation summary card must show the calculation formula (duration × hourly rate), the Subtotal ($5,000 COP), the Simulated load ($1,000 COP), and the Simulated total ($6,000 COP) alongside a reminder that no real money will be moved.   Simulated Receipt Generation:The right panel must render a Simulated receipt card with a SIMULATED header tag, a unique receipt reference code (e.g., TP-0318), a summary list (Vehicle, Zone · space, Duration, Fee, Total, and Date), and a DETAIL box explaining that the charge does not result in actual account activity.   Banking Validity Disclaimer:Below the receipt card, the system must display the legal disclaimer titled "No valid for banking purposes", clarifying that the receipt is strictly for practice and cannot be used as valid proof of payment.   Simulation Confirmation Action:Clicking the "Confirm simulation" button completes the practice flow without executing any real financial charge or bank transaction.
-| **Error Cases** | - Case 1: No Active Parking Session or Missing Simulation DataScenario: The driver navigates to the payment simulation screen without an active parking session or selected vehicle/zone parameters.Expected Behavior: The system displays an empty-state alert prompting the driver to start or select a parking session first and disables the "Confirm simulation" button.Case 2: Invalid Time Range (End Time Earlier Than or Equal to Start Time)Scenario: The session timestamps contain corrupted or invalid values where duration is 0 h or negative.Expected Behavior: The system halts the fee calculation, shows an error message ("Unable to calculate simulated total: invalid parking duration"), and prevents receipt generation.Case 3: Rate or Zone Configuration MissingScenario: The selected parking zone (e.g., Zone B · B14) does not return a valid hourly rate from the database.   Expected Behavior: The system displays a fallback warning in the summary section ("Hourly rate unavailable for the selected zone") and disables the confirmation action until pricing data is reloaded.Case 4: Expired User SessionScenario: The driver's authentication token expires while reviewing the simulation screen before clicking "Confirm simulation".   Expected Behavior: The system intercepts the request and redirects the user to the login view with a session-expired notification.Case 5: Server or Network Failure Upon ConfirmationScenario: A network timeout or server error (HTTP 500) occurs when the user clicks "Confirm simulation".   Expected Behavior: The system keeps the current simulation data on screen and displays an error notification. |
-| **Mockups** | *[<img width="739" height="544" alt="image" src="https://github.com/user-attachments/assets/1b9ff3b9-84b7-4c5a-8b62-15f3b5914b0a" />]* |
-| **Mockups mobile** | *[Insert Mobile Mockup Image]* |
-| **Autor** | @Sebas923|
+| Field | Details |
+| :-- | :-- |
+| **Name** | Zone rates, service hours and extension rules |
+| **Users History** | HU-019 |
+| **Description** | As an administrator, I want to configure the rates, service hours and extension rules of each zone, so that I can adapt the service without changing the code. |
+| **Acceptance criteria** | - The "Zone rates" option of the admin menu opens `/admin/zones` (role `admin` only).<br>- The page lists every zone with rate per hour, rate per day, opening and closing time and whether extensions are allowed.<br>- The administrator can edit each value; rates must be positive whole numbers in Colombian pesos.<br>- Changes apply only to new parking sessions; active sessions keep the rate they paid.<br>- After saving, display: "Zone settings updated successfully."<br>- The new rates and service hours are shown in HU-003 and used by HU-004 and HU-005; a closed zone cannot be selected to start parking. |
+| **Error Cases** | - **User:** If a rate is empty, zero, negative or not a number, display: "Rates must be positive numbers."<br>- **User:** If the closing time is before the opening time, display: "The closing time must be after the opening time."<br>- **User:** If a driver tries to start parking in a closed zone, display: "Zone X is closed right now. Service hours: HH:MM – HH:MM."<br>- **System:** A non-admin user receives the 403 page.<br>- **System:** If the changes cannot be saved, display: "Changes cannot be saved due to system failure." |
+| **Mockups** | Pending |
+| **Mockups mobile** | Pending |
+| **Autor** | @LuiyerRiosB_30 |
 
 ### Review
 
 | Criterion | Comment |
-|----------|---------|
-| Complete |
-| Consistent |
-| Negotiable |
-| Valuable |
-| Estimated |
-| Small |
-| Testable |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
