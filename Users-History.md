@@ -21,7 +21,7 @@
 | [HU-016](#hu-016---admin-panel-user-and-vehicle-management) | Admin user and vehicle management | @JuanVillota03 |
 | [HU-017](#hu-017---admin-payment-history) | Admin payment history and export | @Sebas923 |
 | [HU-018](#hu-018---admin-profile-settings) | Admin profile settings | @Michael717-dot |
-| [HU-019](#hu-019---zone-rates-and-rules) | Zone rates and rules | @LuiyerRiosB_30 |
+| [HU-019](#hu-019---zone-rates-and-rules) | Rates by vehicle type, zone rules and preferential spaces | @LuiyerRiosB_30 |
 ---
 
 ***
@@ -486,11 +486,11 @@ Testable ||
 
 | Field | Details |
 | :-- | :-- |
-| **Name** | Zone rates, service hours and extension rules |
+| **Name** | Rates by vehicle type, zone rules and preferential spaces |
 | **Users History** | HU-019 |
-| **Description** | As an administrator, I want to configure the rates, service hours and extension rules of each zone, so that I can adapt the service without changing the code. |
-| **Acceptance criteria** | - The "Zone rates" option of the admin menu opens `/admin/zones` (role `admin` only).<br>- The page lists every zone with rate per hour, rate per day, opening and closing time and whether extensions are allowed.<br>- The administrator can edit each value; rates must be positive whole numbers in Colombian pesos.<br>- Changes apply only to new parking sessions; active sessions keep the rate they paid.<br>- After saving, display: "Zone settings updated successfully."<br>- The new rates and service hours are shown in HU-003 and used by HU-004 and HU-005; a closed zone cannot be selected to start parking. |
-| **Error Cases** | - **User:** If a rate is empty, zero, negative or not a number, display: "Rates must be positive numbers."<br>- **User:** If the closing time is before the opening time, display: "The closing time must be after the opening time."<br>- **User:** If a driver tries to start parking in a closed zone, display: "Zone X is closed right now. Service hours: HH:MM – HH:MM."<br>- **System:** A non-admin user receives the 403 page.<br>- **System:** If the changes cannot be saved, display: "Changes cannot be saved due to system failure." |
+| **Description** | As an administrator, I want to configure the rates by vehicle type and, for each zone, which vehicles it accepts, its service hours and extension rules, so that I can adapt the service without changing the code. |
+| **Acceptance criteria** | - The "Zone rates" option of the admin menu opens `/admin/zones` (role `admin` only).<br>- **Rates by vehicle type** (COP per hour; per day = 10 × hour): bicycle 500, motorcycle 1,200, car 2,400, SUV 5,000, truck 8,000, van and other 3,400. The administrator can edit them; rates must be positive whole numbers.<br>- **Zones by vehicle class:** each zone accepts general vehicles (car, SUV, truck, van, other), motorcycles only or bicycles only. By default zone B is for motorcycles and zone E for bicycles.<br>- Each zone has opening and closing time and whether extensions are allowed.<br>- **Preferential spaces:** the first 3 spaces of every zone are for people with disabilities, pregnant women or people who need special attention. They are shown in blue with a wheelchair icon, require a confirmation and are never auto-assigned.<br>- Changes apply only to new parking sessions; active sessions keep the rate they paid.<br>- After saving, display: "Zone settings updated successfully." or "Vehicle rate updated successfully."<br>- HU-003 shows the rate and the vehicles allowed per zone; HU-004 and HU-005 charge with the rate of the vehicle type and only allow zones that accept that type. |
+| **Error Cases** | - **User:** If a rate is empty, zero, negative or not a number, display: "Rates must be positive numbers."<br>- **User:** If the closing time is before the opening time, display: "The closing time must be after the opening time."<br>- **User:** If a vehicle tries to park in a zone that does not accept its type, display: "Zone B is for motorcycles only." (or the message of that zone).<br>- **User:** If a driver picks a preferential space without confirming, display that the space is reserved and ask for the confirmation.<br>- **User:** If a driver tries to start parking in a closed zone, display: "Zone X is closed right now. Service hours: HH:MM – HH:MM."<br>- **System:** A non-admin user receives the 403 page.<br>- **System:** If the changes cannot be saved, display: "Changes cannot be saved due to system failure." |
 | **Mockups** | Pending |
 | **Mockups mobile** | Pending |
 | **Autor** | @LuiyerRiosB_30 |
