@@ -153,7 +153,6 @@ Acceptance
  Criteria – Error Cases |-The extension button will not be available if the parking has already expired <br> -Zone configuration does not allow extensions <br> -Error calculating the additional value <br> -Failure in rate rules <br> - Error connecting to the rate service.
 | **Mockups** | <img width="720" alt="HU-005 extend time desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-005-extend-time-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-005 extend time mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-005-extend-time-mobile.png" /> |
-|Mockup mobile |<img width="396" height="873" alt="2 HU-005" src="https://github.com/user-attachments/assets/cf66e031-c62d-4b12-ae82-bdc71cf04e3c" /> |
 |Autor |@Jhoansebastiantapasco-9-blip| 
 
 ### Review
@@ -207,7 +206,6 @@ Acceptance Criteria – Success Stories | -Only allow fines if status is “Expi
 Acceptance Criteria – Error Cases | -Attempt to issue a ticket when the status is not “Expired” The vehicle status is Active The status is Unregistered The status is invalid or unrecognized The status changed while the officer was generating the ticket <br> -Error generating unique violation number Failure in numbering service Number collision (duplicate) Database error. <br> -Concurrency issues (two fines at the same time) <br> -Error saving fine to history Database failure Write error History service unavailable Timeout when persisting information
 | **Mockups** | <img width="720" alt="HU-007 digital fine desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-007-digital-fine-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-007 digital fine mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-007-digital-fine-mobile.png" /> |
-|Mockup mobile |<img width="396" height="860" alt="Captura de pantalla 2026-06-04 110522" src="https://github.com/user-attachments/assets/bd9c3b5c-91ce-444c-9e2a-2b921926ee07" />|
 |Autor |@Michael717-dot|
 
 ### Review
@@ -234,7 +232,6 @@ Testable ||
 |Error Cases|-No data exists for the selected period.<br>-Incomplete data on arrivals/departures.<br>-Performance issues Query too heavy Slow or frozen system.|
 | **Mockups** | <img width="720" alt="HU-008 admin dashboard desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-008-admin-dashboard-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-008 admin dashboard mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-008-admin-dashboard-mobile.png" /> |
-|Mockup mobile|<img width="443" height="765" alt="Captura de pantalla 2026-04-27 154921" src="https://github.com/user-attachments/assets/05f4f761-4659-491c-9728-2e481806af1d" />|
 |Autor |@Michael717-dot|
 
 ### Review
