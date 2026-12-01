@@ -8,7 +8,7 @@
 | [HU-003](#hu-003---display-of-available-areas) | Display of available areas | @LuiyerRiosB_30 |
 | [HU-004](#hu-004---start-parking-time) | Start parking time | @jhoansebastiantapasco9-blip |
 | [HU-005](#hu-005---parking-time-extension) | Parking time extension | @jhoansebastiantapasco9-blip |
-| [HU-006](#hu-006---verification-by-transit-agent) | Verification by transit agent | @Sebas923  |
+| [HU-006](#hu-006---verification-by-parking-employee) | Verification by parking employee | @Sebas923  |
 | [HU-007](#hu-007---digital-fine-generation) | Digital fine generation | @Michael717-dot |
 | [HU-008](#hu-008---municipal-administrative-dashboard) | Municipal administrative dashboard | @Michael717-dot |
 | [HU-009](#hu-009---forgot-your-password) | Forgot your password |@JuanVillota03|
@@ -25,6 +25,7 @@
 | [HU-020](#hu-020---staff-registration-and-temporary-users) | Staff registration and temporary users | @LuiyerRiosB_30 |
 | [HU-021](#hu-021---account-verification-by-email-sms-or-whatsapp) | Account verification by email, SMS or WhatsApp | @LuiyerRiosB_30 |
 | [HU-022](#hu-022---home-page-live-parking-map) | Home page live parking map | @LuiyerRiosB_30 |
+| [HU-023](#hu-023---expired-vehicles-and-space-release) | Expired vehicles, space release and automatic fine | @LuiyerRiosB_30 |
 ---
 
 ***
@@ -126,7 +127,7 @@ Name|Start parking time
 -- | --
 |Users History| HU-004
 Description | As a driver, I want to start the parking time, enter my license plate number, and select the zone to park legally and safely on the street.
-Acceptance Criteria – Success Stories |-The license plate field is mandatory <br> -Mandatory selection of the parking zone <br> -Display the amount to be paid per hour or per day <br> -Allow users to choose how many hours or days they want to park <br>-Calculate the amount automatically <br> -Confirm payment automatically <br> -Generate a payment receipt after completing the above steps users will be able to download their receipt in PDF format
+Acceptance Criteria – Success Stories |-The license plate field is mandatory <br> -Mandatory selection of the parking zone <br> -Display the amount to be paid per hour or per day <br> -Allow users to choose how long they want to park: 1, 2, 3, 4, 12 or 24 hours (12 h = 75 % of 24 h) <br>-Calculate the amount automatically <br> -Confirm payment automatically <br> -Generate a payment receipt after completing the above steps users will be able to download their receipt in PDF format
 Acceptance Criteria – Error Cases | -If the license plate field is empty, display a message stating that the license plate is mandatory <br> - If no zone is selected, display “You must select a parking zone” <br> -If the payment fails, display: “Payment error, please try again” <br> - Do not allow the user to continue if there are empty mandatory fields|
 | **Mockups** | <img width="720" alt="HU-004 start parking desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-004-start-parking-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-004 start parking mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-004-start-parking-mobile.png" /> |
@@ -173,12 +174,12 @@ Testable ||
 
 ***
 
-## HU-006 - Verification by transit agent
-DETAILED HISTORIES | Verification by transit agent
+## HU-006 - Verification by parking employee
+DETAILED HISTORIES | Verification by parking employee
 -- | -- 
 |Users History| HU-006
-Description | As a traffic officer, I want to check a vehicle's license plate to verify if it has an active payment
-Acceptance Criteria – Success Stories |-The traffic officer will entry the license plate number <br> -Display status: Active / Expired / Not registered <br> -Display start and expiration times
+Description | As a parking employee (formerly "traffic officer", migration 008), I want to check a vehicle's license plate to verify if it has an active payment
+Acceptance Criteria – Success Stories |-The parking employee will entry the license plate number <br> -Display status: Active / Expired / Not registered <br> -Display start and expiration times
 Acceptance Criteria – Error Cases |-Error when entering the license plate manually The license plate contains invalid characters. -Empty field Blank spaces at the beginning or end. <br> -Use of special characters not allowed <br> -Connection error when checking status <br> -Internet connection lost Server timeout <br> -Query service unavailable Backend error 500<br> -Error displaying start and end times Dates are not in a valid format Incorrect time zone End date is earlier than start date Date fields are empty
 | **Mockups** | <img width="720" alt="HU-006 verify plate desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-006-verify-plate-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-006 verify plate mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-006-verify-plate-mobile.png" /> |
@@ -204,7 +205,7 @@ DETAILED HISTORIES | DESCRIPTION
 |------|------------|
 Name | Digital fine generation
 |Users History| HU-007
-Description | As a traffic officer, I want to issue a digital ticket when a vehicle is expired, in order to enforce municipal regulations
+Description | As a parking employee (formerly "traffic officer"), I want to issue a digital ticket when a vehicle is expired, in order to enforce municipal regulations
 Acceptance Criteria – Success Stories | -Only allow fines if status is “Expired” <br> -Generate unique violation number <br> -Record date, time, and location <br> -Save fine in system history
 Acceptance Criteria – Error Cases | -Attempt to issue a ticket when the status is not “Expired” The vehicle status is Active The status is Unregistered The status is invalid or unrecognized The status changed while the officer was generating the ticket <br> -Error generating unique violation number Failure in numbering service Number collision (duplicate) Database error. <br> -Concurrency issues (two fines at the same time) <br> -Error saving fine to history Database failure Write error History service unavailable Timeout when persisting information
 | **Mockups** | <img width="720" alt="HU-007 digital fine desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-007-digital-fine-desktop.png" /> |
@@ -547,7 +548,7 @@ Testable ||
 | **Name** | Account verification by email, SMS or WhatsApp |
 | **Users History** | HU-021 |
 | **Description** | As a driver who just signed up, I want to choose how I receive my verification (email, SMS or WhatsApp) and be taken straight to verify my account, so that I do not have to go back, sign in and look for the verification. |
-| **Acceptance criteria** | - After "Create account" the driver is redirected directly to `/verify-account` (no session is started until the account is verified).<br>- The driver chooses **Email**, **SMS** or **WhatsApp**. For SMS and WhatsApp they confirm or type their mobile number (Colombian numbers are sent with +57).<br>- Email and WhatsApp send a link and a 6-digit code (valid 24 hours). SMS uses Twilio Verify and sends a 6-digit code (valid 10 minutes).<br>- The driver can open the link or type the code on the page; "Use another option" and "Send again" are available.<br>- A driver who tries to sign in without verifying is taken to the same verification page.<br>- Each email belongs to only one account: it is stored in lowercase and compared without case.<br>- Without Twilio keys in `.env`, SMS and WhatsApp run in demo mode and the page shows the code (never in production). |
+| **Acceptance criteria** | - After "Create account" the driver is redirected directly to `/verify-account` (no session is started until the account is verified).<br>- The driver chooses **Email**, **SMS** or **WhatsApp**. For SMS and WhatsApp they confirm or type their mobile number (Colombian numbers are sent with +57).<br>- Email and WhatsApp send a link and a 6-digit code (valid 24 hours). SMS uses Twilio Verify and sends a 6-digit code (valid 10 minutes).<br>- The driver can open the link or type the code on the page; "Use another option" and "Send again" are available.<br>- A driver who tries to sign in without verifying is taken to the same verification page.<br>- Each email belongs to only one account: it is stored in lowercase and compared without case.<br>- Without Twilio keys in `.env`, SMS and WhatsApp run in demo mode and the page shows the code (never in production).<br>- If the account is not verified within 24 hours, the registration is deleted automatically (vehicle and links included) and the email and plate are free again. The page and the email warn about it. |
 | **Error Cases** | - **User:** If the code is wrong, display: "The code is not correct. You have N attempts left." After 5 wrong attempts: "Too many wrong attempts. Send a new code."<br>- **User:** If the code expired, display: "This code has expired. Send a new one."<br>- **User:** If more than 3 verifications are requested in one hour, display: "Too many requests. Please try again in one hour."<br>- **System:** If the message cannot be sent, display: "We could not send the SMS message. Please try again later or choose another option." |
 | **Mockups** | <img width="720" alt="HU-021 choose channel desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-account-desktop.png" /> <img width="720" alt="HU-021 enter code desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-code-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-021 choose channel mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-account-mobile.png" /> <img width="300" alt="HU-021 enter code mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-code-mobile.png" /> |
@@ -575,11 +576,38 @@ Testable ||
 | **Name** | Home page live parking map (OpenStreetMap) |
 | **Users History** | HU-022 |
 | **Description** | As a visitor, I want to see a real map with the parking lots of Pereira and Dosquebradas, choose one and how long I will stay, so that I can go straight to sign up and park there. |
-| **Acceptance criteria** | - The home page shows a real OpenStreetMap map (Leaflet) with fictitious parking lots in Pereira and Dosquebradas; each one represents a system zone (A–F).<br>- Each marker shows the real free spaces of its zone; the colour shows plenty (green), filling up (orange), full (red) or closed (grey).<br>- Selecting a parking lot shows its name, address, free spaces, allowed vehicles, rate from and service hours.<br>- The visitor chooses the time (1, 2, 3, 4 hours or 1 day) and sees the estimated price.<br>- "Park here" opens Sign up (`/signup?zone=B&hours=2`). After verifying the account and signing in, Start parking opens with that zone and time already selected. "Sign in" keeps the same choice.<br>- The search box finds parking lots by name, address or city. |
+| **Acceptance criteria** | - The home page shows a real OpenStreetMap map (Leaflet) with fictitious parking lots in Pereira and Dosquebradas; each one represents a system zone (A–F).<br>- Each marker shows the real free spaces of its zone; the colour shows plenty (green), filling up (orange), full (red) or closed (grey).<br>- Selecting a parking lot shows its name, address, free spaces, allowed vehicles, rate from and service hours.<br>- The visitor chooses the time (1, 2, 3, 4, 12 or 24 hours) and sees the estimated price.<br>- "Park here" opens Sign up (`/signup?zone=B&hours=2`). After verifying the account and signing in, Start parking opens with that zone and time already selected. "Sign in" keeps the same choice.<br>- The search box finds parking lots by name, address or city. |
 | **Error Cases** | - **User:** If the parking lot is full or closed, the "Park here" button is disabled and explains why.<br>- **System:** If the availability cannot be loaded, display: "We could not load the parking lots. Please try again in a moment."<br>- **System:** If the map cannot be loaded, display: "The map could not be loaded. Check your internet connection." |
 | **Mockups** | <img width="720" alt="HU-022 home map desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-022-home-map-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-022 home map mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-022-home-map-mobile.png" /> |
 | **Figma** | [SIGMUI · Mockups new views](https://www.figma.com/design/TYolD4QtRwyPcZQrQX4fR0) |
+| **Autor** | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+***
+
+## HU-023 - Expired vehicles and space release
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Expired vehicles, space release and automatic fine |
+| **Users History** | HU-023 |
+| **Description** | As a parking employee, I want a space to stay occupied when the paid time ends until I confirm the vehicle left, and the system to fine and flag for removal a vehicle that stays too long, so that no driver is sent to a space that still has a car and abandoned vehicles are handled. |
+| **Acceptance criteria** | - While the paid time is running (including **12-hour** and **24-hour** bookings) nothing applies.<br>- When the paid time ends, the space is **not** released automatically: it stays occupied ("Time expired") on every map, so no other driver is sent there.<br>- **Nobody can release the space or remove the vehicle while the paid hours are running.** After the paid time ends, the **employee** releases it with "Vehicle left · Release" (from "Expired vehicles" `/employee/overdue` or "Verify plate" HU-006), and the **supervisor** or **administrator** can mark it as available from the parking map (HU-010). The list shows plate, space, when the paid time ended, how long it has been expired, state and fine.<br>- **24 h 15 min** after the paid time ended, if the space was not released, the system issues the fine automatically (only if the session had no fine yet) and marks the vehicle as **"Remove vehicle"** so the parking lot can take it out. The driver receives a notice in the inbox.<br>- The same plate cannot start a new parking while it still has an expired session that was not released.<br>- Booking times are **1, 2, 3, 4, 12 and 24 hours** (HU-000, HU-004 and HU-020); the home simulator uses the same hours. **12 hours cost 75 % of 24 hours** for every vehicle type (car $18.000, motorcycle $9.000), and paying by hours never costs more than 24 hours.<br>- Data cleanup (HU-021): unverified accounts are deleted after 24 h (48 h if created by staff) and used or expired links/codes after 24 h. Accounts with parking history and temporary users are kept. |
+| **Error Cases** | - **User:** If anyone (employee, supervisor or administrator) tries to release a space that is still within its paid time, display: "This space is within its paid time. It can be released only after the paid time ends."<br>- **User:** If the space was already released, display: "This space was already released."<br>- **User:** If the same plate tries to park again without being released, display: "This vehicle is still in A11 with expired time. A parking employee must confirm it left before a new parking can start."<br>- **System:** If the list cannot be loaded, display: "The list of vehicles with expired time could not be loaded. Please try again."<br>- **System:** A driver who tries to release a space receives the 403 page. |
+| **Mockups** | <img width="720" alt="HU-023 expired vehicles desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-023-expired-vehicles-desktop.png" /> <img width="720" alt="HU-023 verify plate desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-023-verify-plate-desktop.png" /> |
+| **Mockups mobile** | <img width="300" alt="HU-023 expired vehicles mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-023-expired-vehicles-mobile.png" /> |
 | **Autor** | @LuiyerRiosB_30 |
 
 ### Review
