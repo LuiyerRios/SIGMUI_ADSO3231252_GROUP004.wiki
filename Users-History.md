@@ -22,6 +22,9 @@
 | [HU-017](#hu-017---admin-payment-history) | Admin payment history and export | @Sebas923 |
 | [HU-018](#hu-018---admin-profile-settings) | Admin profile settings | @Michael717-dot |
 | [HU-019](#hu-019---zone-rates-and-rules) | Rates by vehicle type, zone rules and preferential spaces | @LuiyerRiosB_30 |
+| [HU-020](#hu-020---staff-registration-and-temporary-users) | Staff registration and temporary users | @LuiyerRiosB_30 |
+| [HU-021](#hu-021---account-verification-by-email-sms-or-whatsapp) | Account verification by email, SMS or WhatsApp | @LuiyerRiosB_30 |
+| [HU-022](#hu-022---home-page-live-parking-map) | Home page live parking map | @LuiyerRiosB_30 |
 ---
 
 ***
@@ -493,6 +496,90 @@ Testable ||
 | **Error Cases** | - **User:** If a rate is empty, zero, negative or not a number, display: "Rates must be positive numbers."<br>- **User:** If the closing time is before the opening time, display: "The closing time must be after the opening time."<br>- **User:** If a vehicle tries to park in a zone that does not accept its type, display: "Zone B is for motorcycles only." (or the message of that zone).<br>- **User:** If a driver picks a preferential space without confirming, display that the space is reserved and ask for the confirmation.<br>- **User:** If a driver tries to start parking in a closed zone, display: "Zone X is closed right now. Service hours: HH:MM – HH:MM."<br>- **System:** A non-admin user receives the 403 page.<br>- **System:** If the changes cannot be saved, display: "Changes cannot be saved due to system failure." |
 | **Mockups** | <img width="720" alt="HU-019 zone rates desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-019-zone-rates-desktop.png" /> |
 | **Mockups mobile** | <img width="300" alt="HU-019 zone rates mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-019-zone-rates-mobile.png" /> |
+| **Autor** | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+***
+
+## HU-020 - Staff registration and temporary users
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Staff registration and temporary users |
+| **Users History** | HU-020 |
+| **Description** | As an employee, supervisor or administrator, I want to register drivers at the parking lot, either with a full account or as a temporary user, so that people who arrive in a hurry or only once can park without creating an account themselves. |
+| **Acceptance criteria** | - The "Register users" option opens `/staff/register` for the roles employee, supervisor and admin (not for drivers).<br>- **Registered account:** full name, email, mobile number, vehicle type and plate. The driver receives a link (valid 48 hours) by email, SMS or WhatsApp to create their own password; staff never see or set it. Using the link verifies the account.<br>- **Temporary user (only at the parking lot):** plate, vehicle type and mobile number, without email or password. Staff can start the parking right away (zone and time: 1–4 h or 1 day, paid on site) and send the receipt by SMS or WhatsApp.<br>- A temporary account turns off by itself when its parking ends, or 24 hours after it was created if no parking was started.<br>- If the same plate comes back as a temporary user, its previous temporary account is reactivated. If that person later signs up, the plate moves to their new account.<br>- Plates are validated by vehicle type (car ABC123, motorcycle ABC12D or ABC123, bicycle serial).<br>- Roles (migration 008): the transit agent is now **employee**; the **supervisor** has part of the admin permissions; the **admin** is the super admin and can only change basic data of other users (not passwords, emails or documents). |
+| **Error Cases** | - **User:** If the email already exists, display: "This email is already linked to an account."<br>- **User:** If the plate belongs to a registered user, display: "This plate belongs to a registered user. They can park from their own account."<br>- **User:** If the plate does not match the vehicle type, display: "License plate format not recognized."<br>- **User:** If the mobile number is not valid, display: "Please enter a valid mobile number (for example 300 123 4567)."<br>- **System:** If the activation link cannot be sent, the account is still created and the message tells staff that the user can use "Forgot your password".<br>- **System:** A driver who opens `/staff/register` receives the 403 page. |
+| **Mockups** | <img width="720" alt="HU-020 registered account desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-020-register-account-desktop.png" /> <img width="720" alt="HU-020 temporary user desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-020-register-temporary-desktop.png" /> |
+| **Mockups mobile** | <img width="300" alt="HU-020 registered account mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-020-register-account-mobile.png" /> <img width="300" alt="HU-020 temporary user mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-020-register-temporary-mobile.png" /> |
+| **Figma** | [SIGMUI · Mockups new views](https://www.figma.com/design/TYolD4QtRwyPcZQrQX4fR0) |
+| **Autor** | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+***
+
+## HU-021 - Account verification by email, SMS or WhatsApp
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Account verification by email, SMS or WhatsApp |
+| **Users History** | HU-021 |
+| **Description** | As a driver who just signed up, I want to choose how I receive my verification (email, SMS or WhatsApp) and be taken straight to verify my account, so that I do not have to go back, sign in and look for the verification. |
+| **Acceptance criteria** | - After "Create account" the driver is redirected directly to `/verify-account` (no session is started until the account is verified).<br>- The driver chooses **Email**, **SMS** or **WhatsApp**. For SMS and WhatsApp they confirm or type their mobile number (Colombian numbers are sent with +57).<br>- Email and WhatsApp send a link and a 6-digit code (valid 24 hours). SMS uses Twilio Verify and sends a 6-digit code (valid 10 minutes).<br>- The driver can open the link or type the code on the page; "Use another option" and "Send again" are available.<br>- A driver who tries to sign in without verifying is taken to the same verification page.<br>- Each email belongs to only one account: it is stored in lowercase and compared without case.<br>- Without Twilio keys in `.env`, SMS and WhatsApp run in demo mode and the page shows the code (never in production). |
+| **Error Cases** | - **User:** If the code is wrong, display: "The code is not correct. You have N attempts left." After 5 wrong attempts: "Too many wrong attempts. Send a new code."<br>- **User:** If the code expired, display: "This code has expired. Send a new one."<br>- **User:** If more than 3 verifications are requested in one hour, display: "Too many requests. Please try again in one hour."<br>- **System:** If the message cannot be sent, display: "We could not send the SMS message. Please try again later or choose another option." |
+| **Mockups** | <img width="720" alt="HU-021 choose channel desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-account-desktop.png" /> <img width="720" alt="HU-021 enter code desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-code-desktop.png" /> |
+| **Mockups mobile** | <img width="300" alt="HU-021 choose channel mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-account-mobile.png" /> <img width="300" alt="HU-021 enter code mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-021-verify-code-mobile.png" /> |
+| **Figma** | [SIGMUI · Mockups new views](https://www.figma.com/design/TYolD4QtRwyPcZQrQX4fR0) |
+| **Autor** | @LuiyerRiosB_30 |
+
+### Review
+
+| Criterion | Comment |
+| :--- | :--- |
+| **Complete** | |
+| **Consistent** | |
+| **Negotiable** | |
+| **Valuable** | |
+| **Estimated** | |
+| **Small** | |
+| **Testable** | |
+
+***
+
+## HU-022 - Home page live parking map
+
+| Field | Details |
+| :-- | :-- |
+| **Name** | Home page live parking map (OpenStreetMap) |
+| **Users History** | HU-022 |
+| **Description** | As a visitor, I want to see a real map with the parking lots of Pereira and Dosquebradas, choose one and how long I will stay, so that I can go straight to sign up and park there. |
+| **Acceptance criteria** | - The home page shows a real OpenStreetMap map (Leaflet) with fictitious parking lots in Pereira and Dosquebradas; each one represents a system zone (A–F).<br>- Each marker shows the real free spaces of its zone; the colour shows plenty (green), filling up (orange), full (red) or closed (grey).<br>- Selecting a parking lot shows its name, address, free spaces, allowed vehicles, rate from and service hours.<br>- The visitor chooses the time (1, 2, 3, 4 hours or 1 day) and sees the estimated price.<br>- "Park here" opens Sign up (`/signup?zone=B&hours=2`). After verifying the account and signing in, Start parking opens with that zone and time already selected. "Sign in" keeps the same choice.<br>- The search box finds parking lots by name, address or city. |
+| **Error Cases** | - **User:** If the parking lot is full or closed, the "Park here" button is disabled and explains why.<br>- **System:** If the availability cannot be loaded, display: "We could not load the parking lots. Please try again in a moment."<br>- **System:** If the map cannot be loaded, display: "The map could not be loaded. Check your internet connection." |
+| **Mockups** | <img width="720" alt="HU-022 home map desktop" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-022-home-map-desktop.png" /> |
+| **Mockups mobile** | <img width="300" alt="HU-022 home map mobile" src="https://raw.githubusercontent.com/wiki/LuiyerRios/SIGMUI_ADSO3231252_GROUP004/images/HU-022-home-map-mobile.png" /> |
+| **Figma** | [SIGMUI · Mockups new views](https://www.figma.com/design/TYolD4QtRwyPcZQrQX4fR0) |
 | **Autor** | @LuiyerRiosB_30 |
 
 ### Review
